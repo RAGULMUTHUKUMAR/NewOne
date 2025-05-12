@@ -170,82 +170,22 @@ const Projects = () => {
                   </div>
                 </div>
                 <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <span className="text-sm text-gray-500">
-                    Personal Project
-                  </span>
-                  <div className="flex gap-3">
-                    <motion.a
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      href="#"
-                      className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
-                    >
-                      View Code
-                    </motion.a>
-                    <motion.a
+                  <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    href="https://github.com/RAGULMUTHUKUMAR/BleApp.git"
+                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
+                  >
+                    View Code
+                  </motion.a>
+                  {/* <motion.a
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       href="#"
                       className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
                     >
                       Live Demo
-                    </motion.a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* VPRS Hoops Academy – Website */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="p-8 flex-1">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-green-600 bg-green-50 rounded-full">
-                      Web Development
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    VPRS Hoops Academy
-                  </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Designed and developed the official website using React.js
-                    and Tailwind CSS. Created the full UI/UX in Figma, ensured
-                    mobile responsiveness, integrated online registration, and
-                    optimized performance.
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      React
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Tailwind CSS
-                    </span>
-                  </div>
-                </div>
-                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="#"
-                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    View Code
-                  </motion.a>
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="#"
-                    className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    Live Demo
-                  </motion.a>
+                    </motion.a> */}
                 </div>
               </div>
             </motion.div>
@@ -291,7 +231,62 @@ const Projects = () => {
                   <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
+                    href="https://github.com/RAGULMUTHUKUMAR/AWS-Landing-Zone.git"
+                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
+                  >
+                    View Code
+                  </motion.a>
+                  {/* <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     href="#"
+                    className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
+                  >
+                    Live Demo
+                  </motion.a> */}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* VPRS Hoops Academy – Website */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative h-full flex flex-col">
+                <div className="p-8 flex-1">
+                  <div className="flex justify-between items-start mb-6">
+                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-green-600 bg-green-50 rounded-full">
+                      Web Development
+                    </span>
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                    VPRS Hoops Academy
+                  </h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    Designed and developed the official website using React.js
+                    and Tailwind CSS. Created the full UI/UX in Figma, ensured
+                    mobile responsiveness, integrated online registration, and
+                    optimized performance.
+                  </p>
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
+                      React
+                    </span>
+                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
+                      Tailwind CSS
+                    </span>
+                  </div>
+                </div>
+                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
+                  <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    href="https://github.com/RAGULMUTHUKUMAR/VPRS-Hoops-main.git"
                     className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
                   >
                     View Code
@@ -299,7 +294,7 @@ const Projects = () => {
                   <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="#"
+                    href="https://vprs-hoops-main.vercel.app/"
                     className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
                   >
                     Live Demo
@@ -486,7 +481,7 @@ const Projects = () => {
                       </h3>
                       <p className="text-gray-600 text-sm mb-4 line-clamp-2">
                         {project.description ||
-                          "Cross-platform mobile application with native performance."}
+                          "A front-end focused mobile app built with React Native, inspired by Swiggy and Zomato, created as a learning project to practice modern mobile UI development and state management."}
                       </p>
                       <div className="flex justify-between items-center">
                         {project.git && (
