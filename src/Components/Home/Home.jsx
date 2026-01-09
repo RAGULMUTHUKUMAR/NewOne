@@ -2,7 +2,7 @@ import React from "react";
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
-import Resume from "../../assets/Resume/RAGUL.pdf";
+import Resume from "../../assets/Resume/RAGUL_WebDeveloper.pdf";
 import { useParticles } from "../Hooks/useParticles";
 
 const Home = () => {
@@ -64,8 +64,8 @@ const Home = () => {
                 "Frontend Developer",
                 "React Developer",
                 "UI/UX Designer",
-                "Web Designer",
-                "JavaScript Expert",
+                "Web Developer",
+                "Full-Stack Developer",
               ]}
               loop={true}
               cursor
