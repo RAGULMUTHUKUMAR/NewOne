@@ -61,11 +61,11 @@ const Home = () => {
           <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-700">
             <Typewriter
               words={[
+                "Full-Stack Developer",
                 "Frontend Developer",
                 "React Developer",
                 "UI/UX Designer",
                 "Web Developer",
-                "Full-Stack Developer",
               ]}
               loop={true}
               cursor
