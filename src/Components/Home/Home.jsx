@@ -2,7 +2,7 @@ import React from "react";
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
-import Resume from "../../assets/Resume/M RAGUL_Full-StackDeveloper.pdf";
+import Resume from "../../assets/Resume/RAGUL_M.pdf";
 import { useParticles } from "../Hooks/useParticles";
 
 const Home = () => {
