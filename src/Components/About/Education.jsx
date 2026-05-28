@@ -50,9 +50,7 @@ const Education = () => {
 
       <div className="relative max-w-6xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-[#f97316]">
-          <span className="relative inline-block">
-            Education
-          </span>
+          <span className="relative inline-block">Education</span>
         </h2>
 
         <div className="relative">
@@ -74,7 +72,9 @@ const Education = () => {
                 {/* Content card */}
                 <div
                   className={`w-full md:w-5/12 p-6 rounded-xl backdrop-blur-sm bg-[#F5F3EB]/80 border border-[#241F21]/10 shadow transition-all duration-300 hover:shadow-md hover:bg-[#F5F3EB] ${
-                    index % 2 === 0 ? "md:mr-auto md:pr-12" : "md:ml-auto md:pl-12"
+                    index % 2 === 0
+                      ? "md:mr-auto md:pr-12"
+                      : "md:ml-auto md:pl-12"
                   }`}
                 >
                   <div className="flex items-start space-x-4">
@@ -82,9 +82,15 @@ const Education = () => {
                       {item.icon}
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#241F21] mb-1">{item.degree}</h3>
-                      <p className="text-[#241F21]/80 mb-2 font-medium">{item.institution}</p>
-                      <p className="text-[#241F21]/70 text-sm mb-3">{item.details}</p>
+                      <h3 className="text-xl font-bold text-[#241F21] mb-1">
+                        {item.degree}
+                      </h3>
+                      <p className="text-[#241F21]/80 mb-2 font-medium">
+                        {item.institution}
+                      </p>
+                      <p className="text-[#241F21]/70 text-sm mb-3">
+                        {item.details}
+                      </p>
                       <span className="inline-block px-3 py-1 text-xs font-semibold bg-[#f97316] text-[#F5F3EB] rounded-full">
                         {item.year}
                       </span>
@@ -98,7 +104,7 @@ const Education = () => {
       </div>
 
       {/* CSS for floating animation */}
-      <style jsx>{`
+      <style>{`
         @keyframes float {
           0% {
             transform: translate(0, 0) rotate(0deg);

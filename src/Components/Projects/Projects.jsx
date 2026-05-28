@@ -1,598 +1,408 @@
-import React from "react";
-import { FiGithub, FiExternalLink, FiDownload } from "react-icons/fi";
-import { motion } from "framer-motion";
-import Data from "../../utils/Data";
+import React, { useState } from "react";
+import { FiGithub, FiExternalLink, FiDownload, FiLock } from "react-icons/fi";
+import {
+  HiBuildingOffice2,
+  HiSparkles,
+  HiDevicePhoneMobile,
+  HiGlobeAlt,
+  HiPencilSquare,
+  HiSquares2X2,
+} from "react-icons/hi2";
+import { motion, AnimatePresence } from "framer-motion";
+import Data, { EnterpriseProjects } from "../../utils/Data";
 
+// ── Animation variants ────────────────────────────────────────────────────────
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+// ── Category badge color map ──────────────────────────────────────────────────
+const colorMap = {
+  blue: {
+    badge: "bg-blue-100 text-blue-700",
+    dot: "bg-blue-500",
+    border: "border-blue-200",
+    glow: "hover:shadow-blue-100",
+  },
+  green: {
+    badge: "bg-emerald-100 text-emerald-700",
+    dot: "bg-emerald-500",
+    border: "border-emerald-200",
+    glow: "hover:shadow-emerald-100",
+  },
+  purple: {
+    badge: "bg-violet-100 text-violet-700",
+    dot: "bg-violet-500",
+    border: "border-violet-200",
+    glow: "hover:shadow-violet-100",
+  },
+};
+
+// ── Enterprise project card ───────────────────────────────────────────────────
+const EnterpriseCard = ({ project, index }) => {
+  const c = colorMap[project.categoryColor] || colorMap.blue;
+  const ProjectIcon = project.icon;
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      className={`group relative bg-white rounded-3xl border ${c.border} shadow-lg hover:shadow-2xl ${c.glow} transition-all duration-400 overflow-hidden flex flex-col`}
+    >
+      {/* Top colour bar */}
+      <div className="h-1.5 w-full" style={{ background: project.color }} />
+
+      {/* Card image / placeholder (image blurred for internal/prod screenshots) */}
+      <div
+        className="h-48 sm:h-52 relative overflow-hidden rounded-t-3xl"
+        style={{ background: `${project.color}12` }}
+      >
+        {project.image ? (
+          <div className="relative w-full h-full">
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover"
+            />
+
+            {/* Semi-opaque overlay with lock label to indicate internal tool */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="flex items-center gap-2 bg-black/40 text-white px-3 py-2 rounded-md">
+                <FiLock className="w-4 h-4" />
+                <span className="text-sm font-semibold">Internal Tool</span>
+              </div>
+            </div>
+          </div>
+        ) : ProjectIcon ? (
+          <div className="h-full w-full flex items-center justify-center text-6xl">
+            <ProjectIcon className="w-20 h-20 text-white/90" />
+          </div>
+        ) : (
+          <div className="h-full w-full flex items-center justify-center text-5xl text-white/90">
+            •
+          </div>
+        )}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute top-3 right-3">
+          <span
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full ${c.badge}`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
+            Production
+          </span>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-6 flex flex-col flex-1">
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          {project.category}
+        </p>
+        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 leading-snug">
+          {project.title}
+        </h3>
+        <p className="text-sm text-gray-500 leading-relaxed mb-5 flex-1">
+          {project.description}
+        </p>
+
+        {/* Highlights */}
+        <ul className="space-y-1.5 mb-5">
+          {project.highlights.map((h, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-2 text-sm text-gray-600"
+            >
+              <span
+                className="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0"
+                style={{ background: project.color }}
+              />
+              {h}
+            </li>
+          ))}
+        </ul>
+
+        {/* Tech tags */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {project.tech.map((t) => (
+            <span
+              key={t}
+              className="text-xs px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg font-medium"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-3 mt-auto">
+          {project.github ? (
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium transition-colors"
+            >
+              <FiGithub size={15} /> View Code
+            </motion.a>
+          ) : (
+            <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-50 text-gray-400 text-sm font-medium cursor-default select-none border border-dashed border-gray-200">
+              <FiLock size={13} /> Private Repo
+            </span>
+          )}
+          {project.live ? (
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-medium transition-colors"
+              style={{ background: project.color }}
+            >
+              <FiExternalLink size={15} /> Live Demo
+            </motion.a>
+          ) : null}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+// ── Small project card (web / mobile / uiux) ──────────────────────────────────
+const SmallCard = ({ project }) => {
+  const hasGitUrl = project.git && /^https?:\/\//.test(project.git);
+
+  return (
+    <motion.div
+      variants={fadeUp}
+      className="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col"
+    >
+      {/* Image */}
+      <div className="h-48 overflow-hidden relative flex-shrink-0">
+        <img
+          src={project.Image}
+          alt={project.title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            href={project.url || project.apk || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f97316] text-white rounded-lg text-xs font-semibold"
+          >
+            {project.apk ? (
+              <>
+                <FiDownload size={12} /> Download APK
+              </>
+            ) : project.url?.includes("figma") ? (
+              <>
+                <FiExternalLink size={12} /> View Design
+              </>
+            ) : (
+              <>
+                <FiExternalLink size={12} /> Live Site
+              </>
+            )}
+          </motion.a>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-5 flex flex-col flex-1">
+        <span className="text-xs text-gray-400 font-medium mb-1">
+          {project.skills}
+        </span>
+        <h4 className="text-base font-bold text-gray-900 mb-2 leading-snug">
+          {project.title}
+        </h4>
+        <p className="text-xs text-gray-500 leading-relaxed line-clamp-3 flex-1">
+          {project.description}
+        </p>
+
+        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-gray-100">
+          {hasGitUrl ? (
+            <a
+              href={project.git}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#f97316] transition-colors font-medium"
+            >
+              <FiGithub size={14} />
+              {project.Category === "uiuxdesign" ? "Design File" : "Code"}
+            </a>
+          ) : project.git ? (
+            <span className="flex items-center gap-1.5 text-xs text-gray-400 font-medium">
+              <FiLock size={14} /> Private Repo
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+// ── Section heading ───────────────────────────────────────────────────────────
+const SectionLabel = ({ icon: Icon, label }) => (
+  <motion.div variants={fadeUp} className="flex items-center gap-3 mb-8">
+    <span className="text-2xl text-orange-500">
+      {Icon ? <Icon className="w-7 h-7" /> : null}
+    </span>
+    <h3 className="text-xl sm:text-2xl font-bold text-gray-900">{label}</h3>
+    <div className="flex-1 h-px bg-gray-200 ml-2" />
+  </motion.div>
+);
+
+// ── TABS ─────────────────────────────────────────────────────────────────────
+const TABS = [
+  { key: "all", label: "All", icon: HiSquares2X2 },
+  { key: "webdesign", label: "Web Dev", icon: HiGlobeAlt },
+  { key: "mobileApp", label: "Mobile", icon: HiDevicePhoneMobile },
+  { key: "uiuxdesign", label: "UI/UX", icon: HiPencilSquare },
+];
+
+// ── Main component ────────────────────────────────────────────────────────────
 const Projects = () => {
-  // Filter projects by category
-  const webDesignProjects = Data.filter(
-    (project) => project.Category === "webdesign"
-  );
-  const uiuxProjects = Data.filter(
-    (project) => project.Category === "uiuxdesign"
-  );
-  const mobileProjects = Data.filter(
-    (project) => project.Category === "mobileApp"
-  );
+  const [activeTab, setActiveTab] = useState("all");
 
-  // Animation variants
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
-  // Project categories with icons and colors
-  const categoryStyles = {
-    webdesign: {
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-      border: "border-blue-100",
-      label: "Web Development",
-      icon: "🌐",
-    },
-    uiuxdesign: {
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-      border: "border-purple-100",
-      label: "UI/UX Design",
-      icon: "🎨",
-    },
-    mobileApp: {
-      color: "text-green-600",
-      bg: "bg-green-50",
-      border: "border-green-100",
-      label: "Mobile App",
-      icon: "📱",
-    },
-  };
+  const filteredProjects =
+    activeTab === "all" ? Data : Data.filter((p) => p.Category === activeTab);
 
   return (
     <section id="projects" className="py-24 px-4 sm:px-8 lg:px-16 bg-[#F5F3EB]">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {/* ── Page header ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-50px" }}
-          className="text-center mb-16"
+          initial="hidden"
+          whileInView="show"
+          variants={stagger}
+          viewport={{ once: true, margin: "-60px" }}
+          className="mb-16 text-center"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f97316] mb-4">
-            My Projects
-          </h2>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-            A curated collection of my work across web development, mobile
-            applications, and UI/UX design.
-          </p>
+          <motion.p
+            variants={fadeUp}
+            className="text-sm font-semibold tracking-widest text-[#f97316] uppercase mb-3"
+          >
+            My Work
+          </motion.p>
+          <motion.h2
+            variants={fadeUp}
+            className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4"
+          >
+            Projects & Experience
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            className="text-gray-500 text-lg max-w-2xl mx-auto"
+          >
+            From enterprise IoT platforms to mobile apps and UI/UX designs —
+            here's what I've built.
+          </motion.p>
         </motion.div>
 
-        {/* Featured Projects Grid */}
-        <div className="mb-28">
-          <motion.h3
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, margin: "-50px" }}
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-10 relative pl-8 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-6 before:h-1 before:bg-[#f97316]"
-          >
-            Featured Work
-          </motion.h3>
+        {/* ══════════════════════════════════════════════════════
+            SECTION 1 — ENTERPRISE PRODUCTION PROJECTS
+        ══════════════════════════════════════════════════════ */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          variants={stagger}
+          viewport={{ once: true, margin: "-60px" }}
+          className="mb-24"
+        >
+          <SectionLabel
+            icon={HiBuildingOffice2}
+            label="Professional Work — ClodPi Labs"
+          />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Project 1 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="p-8 flex-1">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-[#f97316] bg-[#f97316]/10 rounded-full">
-                      Academic Project
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    Two-Factor Authentication System
-                  </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Secure e-voting system implementing two-factor
-                    authentication to ensure vote validity and prevent fraud
-                    with Python backend.
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Python
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Authentication
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Security
-                    </span>
-                  </div>
-                </div>
-                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <span className="text-sm text-gray-500">
-                    University Project
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Project 2 */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="p-8 flex-1">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-green-600 bg-green-50 rounded-full">
-                      Mobile Development
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    BLE Reader & Writer
-                  </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Android-platform mobile app to scan, connect, and
-                    communicate with BLE devices using React Native and
-                    react-native-ble-plx.
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      React Native
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Bluetooth
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Mobile
-                    </span>
-                  </div>
-                </div>
-                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="https://github.com/RAGULMUTHUKUMAR/BleApp.git"
-                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    View Code
-                  </motion.a>
-                  {/* <motion.a
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      href="#"
-                      className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
-                    >
-                      Live Demo
-                    </motion.a> */}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* AWS Landing Zone Project */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="p-8 flex-1">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-green-600 bg-green-50 rounded-full">
-                      Cloud Infrastructure
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    AWS Landing Zone Setup
-                  </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Configuring a secure AWS Landing Zone using AWS and
-                    Terraform. Implementing IAM roles, guardrails, VPC
-                    networking, and automating infrastructure provisioning with
-                    CloudWatch integration.
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      AWS
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Terraform
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      IAM
-                    </span>
-                  </div>
-                </div>
-                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="https://github.com/RAGULMUTHUKUMAR/AWS-Landing-Zone.git"
-                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    View Code
-                  </motion.a>
-                  {/* <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="#"
-                    className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    Live Demo
-                  </motion.a> */}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* VPRS Hoops Academy – Website */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#F5F3EB] to-[#f97316]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="relative h-full flex flex-col">
-                <div className="p-8 flex-1">
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="inline-flex items-center px-4 py-2 text-sm font-semibold text-green-600 bg-green-50 rounded-full">
-                      Web Development
-                    </span>
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    VPRS Hoops Academy
-                  </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Designed and developed the official website using React.js
-                    and Tailwind CSS. Created the full UI/UX in Figma, ensured
-                    mobile responsiveness, integrated online registration, and
-                    optimized performance.
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      React
-                    </span>
-                    <span className="text-sm px-4 py-2 bg-gray-100 rounded-full text-gray-700">
-                      Tailwind CSS
-                    </span>
-                  </div>
-                </div>
-                <div className="px-8 py-6 bg-gray-50 border-t border-gray-100/50 flex justify-between items-center">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="https://github.com/RAGULMUTHUKUMAR/VPRS-Hoops-main.git"
-                    className="text-sm px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    View Code
-                  </motion.a>
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="https://vprs-hoops-main.vercel.app/"
-                    className="text-sm px-5 py-2.5 bg-[#f97316] text-white rounded-xl hover:shadow-md transition-all font-medium"
-                  >
-                    Live Demo
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* All Projects Tabs */}
-        <div className="mb-20">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, margin: "-50px" }}
-            className="mb-12"
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"
           >
-            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 relative pl-8 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-6 before:h-1 before:bg-[#f97316]">
-              Explore My Work
-            </h3>
-            <p className="text-gray-600 max-w-3xl">
-              Browse through my projects categorized by technology and design
-              discipline.
-            </p>
+            {EnterpriseProjects.map((project, i) => (
+              <EnterpriseCard key={project.id} project={project} index={i} />
+            ))}
           </motion.div>
 
-          {/* Web Development Projects */}
-          <div className="mb-16">
-            <motion.h4
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="text-xl font-bold text-gray-900 mb-8 flex items-center"
-            >
-              <span className="w-6 h-6 rounded-full bg-[#f97316]/10 text-[#f97316] flex items-center justify-center mr-3">
-                🌐
-              </span>
-              Web Development
-            </motion.h4>
+          {/* Note about private repos */}
+          <motion.p
+            variants={fadeUp}
+            className="mt-6 text-center text-sm text-gray-400 italic"
+          >
+            <HiBuildingOffice2 className="inline-block w-4 h-4 mr-1 text-orange-500" />
+            These are production projects built at ClodPi Labs. Source code is
+            private (NDA), but full details available on request.
+          </motion.p>
+        </motion.div>
 
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-100px" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {webDesignProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={item}
-                  className="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50"
+        {/* ══════════════════════════════════════════════════════
+            SECTION 2 — PERSONAL PROJECTS (tabbed)
+        ══════════════════════════════════════════════════════ */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          variants={stagger}
+          viewport={{ once: true, margin: "-60px" }}
+          className="mb-20"
+        >
+          <SectionLabel icon={HiSparkles} label="Personal Projects" />
+
+          {/* Tabs */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {TABS.map((tab) => {
+              const TabIcon = tab.icon;
+              return (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    activeTab === tab.key
+                      ? "bg-[#f97316] text-white shadow-md shadow-orange-200"
+                      : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+                  }`}
                 >
-                  <div className="h-56 overflow-hidden relative">
-                    <img
-                      src={project.Image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                      <div>
-                        <span className="text-white text-sm font-medium mb-2 block">
-                          {project.skills}
-                        </span>
-                        <motion.a
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-4 py-2 bg-[#f97316] text-white rounded-lg text-sm font-medium"
-                        >
-                          View Project
-                          <FiExternalLink className="ml-2" size={14} />
-                        </motion.a>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                      {project.description ||
-                        "Modern web application with responsive design and optimized performance."}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      {project.git && (
-                        <motion.a
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          href={project.git}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-gray-600 hover:text-[#f97316] transition-colors text-sm flex items-center"
-                        >
-                          <FiGithub className="mr-2" size={16} />
-                          Code
-                        </motion.a>
-                      )}
-                      <span className="text-xs px-3 py-1 bg-gray-100 rounded-full text-gray-700">
-                        {categoryStyles[project.Category].label}
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+                  {TabIcon ? <TabIcon className="w-4 h-4" /> : null}
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Mobile App Projects */}
-          {mobileProjects.length > 0 && (
-            <div className="mb-16">
-              <motion.h4
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-                className="text-xl font-bold text-gray-900 mb-8 flex items-center"
-              >
-                <span className="w-6 h-6 rounded-full bg-[#f97316]/10 text-[#f97316] flex items-center justify-center mr-3">
-                  📱
-                </span>
-                Mobile Applications
-              </motion.h4>
-
+          {/* Tab content */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
               <motion.div
-                variants={container}
+                variants={stagger}
                 initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-100px" }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                animate="show"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
-                {mobileProjects.map((project) => (
-                  <motion.div
-                    key={project.id}
-                    variants={item}
-                    className="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50"
-                  >
-                    <div className="h-56 overflow-hidden relative">
-                      <img
-                        src={project.Image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                        <div>
-                          <span className="text-white text-sm font-medium mb-2 block">
-                            {project.skills}
-                          </span>
-                          {project.apk ? (
-                            <motion.a
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
-                              href={project.apk}
-                              download
-                              className="inline-flex items-center px-4 py-2 bg-[#f97316] text-white rounded-lg text-sm font-medium"
-                            >
-                              Download APK
-                              <FiDownload className="ml-2" size={14} />
-                            </motion.a>
-                          ) : (
-                            <motion.a
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
-                              href={project.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center px-4 py-2 bg-[#f97316] text-white rounded-lg text-sm font-medium"
-                            >
-                              View App
-                              <FiExternalLink className="ml-2" size={14} />
-                            </motion.a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                        {project.description ||
-                          "A front-end focused mobile app built with React Native, inspired by Swiggy and Zomato, created as a learning project to practice modern mobile UI development and state management."}
-                      </p>
-                      <div className="flex justify-between items-center">
-                        {project.git && (
-                          <motion.a
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            href={project.git}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-600 hover:text-[#f97316] transition-colors text-sm flex items-center"
-                          >
-                            <FiGithub className="mr-2" size={16} />
-                            Code
-                          </motion.a>
-                        )}
-                        <span className="text-xs px-3 py-1 bg-gray-100 rounded-full text-gray-700">
-                          {categoryStyles[project.Category].label}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.div>
+                {filteredProjects.map((project) => (
+                  <SmallCard key={project.id} project={project} />
                 ))}
               </motion.div>
-            </div>
-          )}
-
-          {/* UI/UX Design Projects */}
-          <div className="mb-12">
-            <motion.h4
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="text-xl font-bold text-gray-900 mb-8 flex items-center"
-            >
-              <span className="w-6 h-6 rounded-full bg-[#f97316]/10 text-[#f97316] flex items-center justify-center mr-3">
-                🎨
-              </span>
-              UI/UX Design
-            </motion.h4>
-
-            <motion.div
-              variants={container}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-100px" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {uiuxProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={item}
-                  className="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50"
-                >
-                  <div className="h-56 overflow-hidden relative">
-                    <img
-                      src={project.Image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                      <div>
-                        <span className="text-white text-sm font-medium mb-2 block">
-                          Figma Design System
-                        </span>
-                        <motion.a
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-4 py-2 bg-[#f97316] text-white rounded-lg text-sm font-medium"
-                        >
-                          View Prototype
-                          <FiExternalLink className="ml-2" size={14} />
-                        </motion.a>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                      {project.description ||
-                        "User-centered design with focus on accessibility and usability."}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      {project.git && (
-                        <motion.a
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          href={project.git}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-gray-600 hover:text-[#f97316] transition-colors text-sm flex items-center"
-                        >
-                          <FiGithub className="mr-2" size={16} />
-                          Design Files
-                        </motion.a>
-                      )}
-                      <span className="text-xs px-3 py-1 bg-gray-100 rounded-full text-gray-700">
-                        {categoryStyles[project.Category].label}
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
             </motion.div>
-          </div>
-        </div>
+          </AnimatePresence>
+        </motion.div>
 
         {/* CTA Section */}
         <motion.div

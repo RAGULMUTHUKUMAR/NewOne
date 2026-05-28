@@ -1,9 +1,11 @@
 import React from "react";
 import Education from "./Education";
 import Experience from "./Experience";
+import Skills from "./Skills";
 import { motion } from "framer-motion";
 
 const About = () => {
+
   return (
     <div
       id="about"
@@ -194,6 +196,8 @@ const About = () => {
             </div>
           </div>
         </motion.section>
+
+        <Skills />
 
         <Education />
         <Experience />
