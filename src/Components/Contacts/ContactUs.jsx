@@ -63,7 +63,7 @@ const ContactUs = () => {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_EMAILJS_USER_ID
+        import.meta.env.VITE_EMAILJS_USER_ID,
       );
 
       console.log("Email sent successfully:", result);
@@ -88,25 +88,33 @@ const ContactUs = () => {
   return (
     <section
       id="contact"
+      data-aos="fade-up"
+      data-aos-duration="1000"
       className="min-h-screen py-16 px-4 sm:px-8 lg:px-16 bg-gradient-to-br from-[#F5F3EB] to-[#f5f3ebcc]"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+        <div
           className="text-center mb-16"
+          data-aos="fade-up"
+          data-aos-delay="100"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f97316] mb-6">
+          <h2
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f97316] mb-6"
+            data-aos="fade-up"
+            data-aos-delay="160"
+          >
             Get In Touch
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+          <p
+            className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto"
+            data-aos="fade-up"
+            data-aos-delay="220"
+          >
             Have a project in mind or want to discuss opportunities? I'm just a
             message away.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information & Map */}

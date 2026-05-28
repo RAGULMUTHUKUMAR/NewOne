@@ -37,13 +37,13 @@ const Footer = () => {
       animate(
         ".footer-shape",
         { y: [0, -15, 0], opacity: [0.7, 1, 0.7] },
-        { duration: 8, repeat: Infinity, ease: "easeInOut" }
+        { duration: 8, repeat: Infinity, ease: "easeInOut" },
       );
 
       animate(
         ".footer-element",
         { y: [20, 0], opacity: [0, 1] },
-        { delay: stagger(0.1), duration: 0.8 }
+        { delay: stagger(0.1), duration: 0.8 },
       );
     }
   }, [isInView]);
@@ -80,6 +80,8 @@ const Footer = () => {
 
   return (
     <footer
+      data-aos="fade-up"
+      data-aos-duration="1000"
       ref={footerRef}
       className="relative bg-gradient-to-br from-[#f5f3ebee] to-[#e8e5d8ee] text-[#241F21] py-5 px-4 md:px-8 overflow-hidden border-t border-white/10"
       style={{
@@ -108,7 +110,12 @@ const Footer = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={controls}
           >
-            <motion.h2 className="text-3xl font-bold" whileHover={{ x: 5 }}>
+            <motion.h2
+              className="text-3xl font-bold"
+              whileHover={{ x: 5 }}
+              data-aos="fade-up"
+              data-aos-delay="120"
+            >
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F97316] to-[#FF9A3E]">
                 Portfolio
               </span>

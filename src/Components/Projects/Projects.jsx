@@ -53,8 +53,10 @@ const EnterpriseCard = ({ project, index }) => {
   const ProjectIcon = project.icon;
 
   return (
-    <motion.div
-      variants={fadeUp}
+    <div
+      data-aos="fade-up"
+      data-aos-delay={index * 80}
+      data-aos-duration="800"
       className={`group relative bg-white rounded-3xl border ${c.border} shadow-lg hover:shadow-2xl ${c.glow} transition-all duration-400 overflow-hidden flex flex-col`}
     >
       {/* Top colour bar */}
@@ -175,17 +177,19 @@ const EnterpriseCard = ({ project, index }) => {
           ) : null}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
 // ── Small project card (web / mobile / uiux) ──────────────────────────────────
-const SmallCard = ({ project }) => {
+const SmallCard = ({ project, index }) => {
   const hasGitUrl = project.git && /^https?:\/\//.test(project.git);
 
   return (
-    <motion.div
-      variants={fadeUp}
+    <div
+      data-aos="fade-up"
+      data-aos-delay={index * 60}
+      data-aos-duration="700"
       className="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col"
     >
       {/* Image */}
@@ -251,7 +255,7 @@ const SmallCard = ({ project }) => {
           ) : null}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -282,7 +286,12 @@ const Projects = () => {
     activeTab === "all" ? Data : Data.filter((p) => p.Category === activeTab);
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-8 lg:px-16 bg-[#F5F3EB]">
+    <section
+      id="projects"
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      className="pb-14 px-4 sm:px-8 lg:px-16 bg-[#F5F3EB]"
+    >
       <div className="max-w-7xl mx-auto">
         {/* ── Page header ── */}
         <motion.div
@@ -300,7 +309,9 @@ const Projects = () => {
           </motion.p>
           <motion.h2
             variants={fadeUp}
-            className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4"
+            className="text-4xl sm:text-5xl font-bold text-[#f97316] mb-4"
+            data-aos="fade-up"
+            data-aos-delay="120"
           >
             Projects & Experience
           </motion.h2>
@@ -351,11 +362,10 @@ const Projects = () => {
         {/* ══════════════════════════════════════════════════════
             SECTION 2 — PERSONAL PROJECTS (tabbed)
         ══════════════════════════════════════════════════════ */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          variants={stagger}
-          viewport={{ once: true, margin: "-60px" }}
+        <div
+          data-aos="fade-up"
+          data-aos-duration="900"
+          data-aos-delay={100}
           className="mb-20"
         >
           <SectionLabel icon={HiSparkles} label="Personal Projects" />
@@ -396,33 +406,44 @@ const Projects = () => {
                 animate="show"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
-                {filteredProjects.map((project) => (
-                  <SmallCard key={project.id} project={project} />
+                {filteredProjects.map((project, i) => (
+                  <SmallCard key={project.id} project={project} index={i} />
                 ))}
               </motion.div>
             </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, margin: "-50px" }}
+        {/* CTA Section (AOS-driven) */}
+        <div
+          data-aos="fade-up"
+          data-aos-duration="700"
+          data-aos-delay={120}
           className="mt-28"
         >
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#F5F3EB] to-[#e8e5d8] shadow-2xl">
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
             <div className="relative z-10 p-12 text-center">
-              <h3 className="text-3xl md:text-4xl font-bold text-[#f97316] mb-6">
+              <h3
+                data-aos="fade-up"
+                data-aos-delay={160}
+                className="text-3xl md:text-4xl font-bold text-[#f97316] mb-6"
+              >
                 Ready to bring your ideas to life?
               </h3>
-              <p className="text-gray-500 mb-8 max-w-2xl mx-auto text-lg">
+              <p
+                data-aos="fade-up"
+                data-aos-delay={200}
+                className="text-gray-500 mb-8 max-w-2xl mx-auto text-lg"
+              >
                 Whether you need a stunning website, mobile app, or custom
                 solution, I can help turn your vision into reality.
               </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div
+                data-aos="fade-up"
+                data-aos-delay={260}
+                className="flex flex-col sm:flex-row justify-center gap-4"
+              >
                 <motion.a
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -437,7 +458,7 @@ const Projects = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
+// About.jsx - Added more natural circles
 import React from "react";
 import Education from "./Education";
 import Experience from "./Experience";
-import Skills from "./Skills";
 import { motion } from "framer-motion";
 import {
   FiMapPin,
@@ -22,7 +22,6 @@ const fadeUp = {
 };
 
 const About = () => {
-  // Quick facts data
   const quickFacts = [
     {
       icon: <FiMapPin size={18} />,
@@ -51,7 +50,103 @@ const About = () => {
     },
   ];
 
-  // Animation variants for the entire card
+  // UNIFIED BACKGROUND ELEMENTS - Natural floating blobs (9 elements for better distribution)
+  const unifiedBgElements = [
+    // Large background elements
+    {
+      size: 350,
+      top: "-8%",
+      left: "-12%",
+      duration: 28,
+      delay: 0,
+      opacity: 0.2,
+    },
+    {
+      size: 320,
+      bottom: "-5%",
+      right: "-10%",
+      duration: 25,
+      delay: 3,
+      opacity: 0.18,
+    },
+
+    // Medium elements spreading naturally
+    {
+      size: 250,
+      top: "15%",
+      right: "-5%",
+      duration: 22,
+      delay: 1.5,
+      opacity: 0.22,
+    },
+    {
+      size: 220,
+      bottom: "20%",
+      left: "-8%",
+      duration: 20,
+      delay: 4,
+      opacity: 0.2,
+    },
+    {
+      size: 200,
+      top: "40%",
+      left: "10%",
+      duration: 18,
+      delay: 2,
+      opacity: 0.15,
+    },
+    {
+      size: 180,
+      bottom: "45%",
+      right: "5%",
+      duration: 19,
+      delay: 3.5,
+      opacity: 0.17,
+    },
+
+    // Smaller accent elements
+    {
+      size: 140,
+      top: "65%",
+      left: "25%",
+      duration: 16,
+      delay: 5,
+      opacity: 0.12,
+    },
+    {
+      size: 130,
+      top: "25%",
+      left: "60%",
+      duration: 17,
+      delay: 2.5,
+      opacity: 0.14,
+    },
+    {
+      size: 120,
+      bottom: "15%",
+      right: "30%",
+      duration: 15,
+      delay: 4.5,
+      opacity: 0.13,
+    },
+    {
+      size: 100,
+      top: "80%",
+      left: "45%",
+      duration: 14,
+      delay: 1,
+      opacity: 0.1,
+    },
+    {
+      size: 90,
+      bottom: "60%",
+      left: "75%",
+      duration: 13,
+      delay: 5.5,
+      opacity: 0.11,
+    },
+  ];
+
   const cardVariants = {
     hidden: { opacity: 0, x: 50 },
     visible: {
@@ -66,86 +161,93 @@ const About = () => {
     },
     hover: {
       scale: 1.02,
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut",
-      },
+      transition: { duration: 0.3, ease: "easeInOut" },
     },
   };
 
-  // Animation variants for individual fact items
   const factItemVariants = {
     hidden: { opacity: 0, x: -20 },
     visible: {
       opacity: 1,
       x: 0,
-      transition: {
-        duration: 0.4,
-        ease: [0.22, 1, 0.36, 1],
-      },
+      transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
     },
     hover: {
       x: 8,
-      transition: {
-        duration: 0.2,
-        ease: "easeInOut",
-      },
+      transition: { duration: 0.2, ease: "easeInOut" },
     },
   };
 
-  // Icon animation variants
   const iconVariants = {
     hover: {
       rotate: [0, -10, 10, -5, 5, 0],
       scale: 1.2,
-      transition: {
-        duration: 0.5,
-        ease: "easeInOut",
-      },
+      transition: { duration: 0.5, ease: "easeInOut" },
     },
   };
 
   return (
     <div
       id="about"
+      data-aos="fade-up"
+      data-aos-duration="1000"
       className="w-full py-12 md:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
       style={{ backgroundColor: "#F5F3EB" }}
     >
-      {/* Decorative elements - matching Experience component */}
+      {/* UNIFIED ANIMATED BACKGROUND - Natural organic circles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-          className="absolute top-1/4 -left-20 w-64 h-64 rounded-full opacity-10 blur-xl"
-          style={{ backgroundColor: "#f97316" }}
-        />
-        <motion.div
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-          className="absolute bottom-1/3 -right-20 w-72 h-72 rounded-full opacity-10 blur-xl"
-          style={{ backgroundColor: "#f97316" }}
-        />
+        {unifiedBgElements.map((el, index) => (
+          <motion.div
+            key={index}
+            className="absolute rounded-full bg-gradient-to-br from-[#f97316] to-[#f97316]/30"
+            style={{
+              width: `${el.size}px`,
+              height: `${el.size}px`,
+              top: el.top,
+              left: el.left,
+              right: el.right,
+              bottom: el.bottom,
+              opacity: el.opacity,
+            }}
+            animate={{
+              x: [0, 35, -25, 20, 0],
+              y: [0, -25, 30, -20, 0],
+              scale: [1, 1.12, 0.92, 1.08, 1],
+              rotate: [0, 6, -4, 5, 0],
+            }}
+            transition={{
+              duration: el.duration,
+              delay: el.delay,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatType: "reverse",
+            }}
+          />
+        ))}
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Header - exactly matching Experience component style */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+        {/* Header */}
+        <div
           className="text-center mb-12 md:mb-10"
+          data-aos="fade-up"
+          data-aos-delay="100"
         >
           <p className="text-xs font-bold tracking-[0.25em] uppercase text-[#f97316] mb-3">
             Get to know me
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#f97316]">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#f97316]"
+            data-aos="fade-up"
+            data-aos-delay="180"
+          >
             About Me
           </h2>
-        </motion.div>
+        </div>
 
-        {/* About Me Content Grid - Bio + Quick Facts */}
+        {/* About Me Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
-          {/* Bio Section - with glass effect */}
+          {/* Bio Section */}
           <motion.div
             variants={fadeUp}
             custom={0}
@@ -190,7 +292,7 @@ const About = () => {
             </div>
           </motion.div>
 
-          {/* Quick Facts Card - with professional animations */}
+          {/* Quick Facts Card */}
           <motion.div
             variants={cardVariants}
             initial="hidden"
@@ -206,7 +308,7 @@ const About = () => {
                 transition={{ duration: 0.2 }}
               >
                 <motion.div
-                  className="w-8 h-8 rounded-full bg-[#f97316]/10 flex items-center justify-center mr-3"
+                  className="w-8 h-8 rounded-full bg-[#f97316]/20 flex items-center justify-center mr-3"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6, ease: "easeInOut" }}
                 >
@@ -261,12 +363,11 @@ const About = () => {
           </motion.div>
         </div>
 
-        {/* Skills, Education, Experience Components */}
-        <div className="space-y-8">
-          <Skills />
-          <Education />
-          <Experience />
-        </div>
+        {/* Education Component */}
+        <Education />
+
+        {/* Experience Component */}
+        <Experience />
       </div>
     </div>
   );

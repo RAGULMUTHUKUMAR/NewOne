@@ -57,7 +57,7 @@ const Certificate = () => {
     const interval = setInterval(() => {
       setDirection(1);
       setCurrentIndex((prevIndex) =>
-        prevIndex === certificates.length - 1 ? 0 : prevIndex + 1
+        prevIndex === certificates.length - 1 ? 0 : prevIndex + 1,
       );
     }, 5000);
     return () => clearInterval(interval);
@@ -66,14 +66,14 @@ const Certificate = () => {
   const nextCertificate = () => {
     setDirection(1);
     setCurrentIndex((prevIndex) =>
-      prevIndex === certificates.length - 1 ? 0 : prevIndex + 1
+      prevIndex === certificates.length - 1 ? 0 : prevIndex + 1,
     );
   };
 
   const prevCertificate = () => {
     setDirection(-1);
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? certificates.length - 1 : prevIndex - 1
+      prevIndex === 0 ? certificates.length - 1 : prevIndex - 1,
     );
   };
 
@@ -101,15 +101,25 @@ const Certificate = () => {
   };
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F5F3EB]">
+    <section
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F5F3EB]"
+    >
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
+          data-aos="fade-up"
+          data-aos-delay="100"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#f97316] mb-4">
+          <h2
+            className="text-4xl md:text-5xl font-bold text-[#f97316] mb-4"
+            data-aos="fade-up"
+            data-aos-delay="160"
+          >
             My Certifications
           </h2>
         </motion.div>
