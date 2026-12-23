@@ -1,49 +1,48 @@
-import React, { useEffect } from "react";
-import Home from "./Components/Home/Home";
-import Sidebar from "./Components/Navbar/Sidebar";
-import Bottombar from "./Components/Navbar/Bottombar";
-import "./App.css";
-import About from "./Components/About/About";
-import ContactUs from "./Components/Contacts/ContactUs";
-import Projects from "./Components/Projects/Projects";
-import Footer from "./Components/Footer/Footer";
-import Certificate from "./Components/Certificate/Certificate";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React, { useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { ThemeProvider } from "./context/ThemeContext";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Experience from "./components/Experience";
+import Credentials from "./components/Credentials";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 const App = () => {
-  useEffect(() => {
-    AOS.init({
-      once: false,
-      mirror: true,
-      duration: 900,
-      easing: "ease-in-out",
-      offset: 100,
-    });
-    AOS.refresh();
-  }, []);
+  const [activeLensId, setActiveLensId] = useState("fullstack");
+  const [projectTab, setProjectTab] = useState("featured");
+
+  const handleExploreProjects = (targetTab) => {
+    setProjectTab(targetTab);
+    const el = document.getElementById("projects");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="app-container">
-      {/* Sidebar - visible on desktop */}
-      <div className="hidden lg:block">
-        <Sidebar />
-      </div>
-
-      {/* Main content */}
-      <div className="main-content">
-        <Home />
-        <About />
-        <Projects />
-        <ContactUs />
-        <Certificate />
-        <Footer />
-      </div>
-
-      {/* Bottombar - visible on mobile/tablet */}
-      <div className="lg:hidden">
-        <Bottombar />
-      </div>
-    </div>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen flex flex-col">
+          <Navbar />
+          <main className="flex-1">
+            <Hero
+              activeLensId={activeLensId}
+              onSelectLens={setActiveLensId}
+              onExploreProjects={handleExploreProjects}
+            />
+            <About />
+            <Skills />
+            <Projects activeTab={projectTab} onTabChange={setProjectTab} />
+            <Experience />
+            <Credentials />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </ThemeProvider>
   );
 };
 
